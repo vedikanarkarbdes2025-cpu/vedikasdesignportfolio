@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vedika.OS — Communication Designer &amp; Visual Storyteller</title>
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@300;400;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f5ee;--red:#8c1010;--dk:#444;--pk:#f0919d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--dk);font-family:Catamaran,sans-serif;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+nav{position:sticky;top:0;z-index:50;background:var(--bg);box-shadow:0 2px 4px #0002;height:68px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1.2fr;align-items:center;padding:0 36px;letter-spacing:.08em;font-size:19px}
+nav a{transition:.25s}nav a:hover,nav a.on{color:var(--red)}nav .r{text-align:right;color:var(--red)}
+.pg{display:none;animation:in .6s ease both}
+.pg.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.serif{font-family:Amiri,serif}
+/* HOME */
+#home{height:calc(100vh - 68px);min-height:640px;position:relative;text-align:center;overflow:hidden}
+#home .t1{margin-top:12vh;font-size:22px;letter-spacing:.04em}
+#home .t2{font-size:23px;letter-spacing:.1em;line-height:1.75;margin-top:14px}
+.paint{width:138px;margin:8px auto 0;background:#c0c0c0;border:1px solid #888;padding:2px;animation:fl 5s ease-in-out infinite}
+.paint i{display:block;height:6px;background:#00007b;margin-bottom:2px}
+.paint img{width:100%;display:block;filter:grayscale(1)}
+.paint b{display:block;height:24px;background:repeating-linear-gradient(90deg,#c33 0 6px,#3a3 6px 12px,#33c 12px 18px,#cc3 18px 24px)}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.lock{display:flex;justify-content:space-between;align-items:center;width:498px;max-width:90%;margin:26px auto 0;background:#fff;border-radius:10px;padding:16px 22px;font-size:25px;transition:.3s}
+.lock:hover{transform:scale(1.04);box-shadow:0 8px 24px #8c101033}
+.lock svg{width:46px;transition:.3s}
+.lock:hover svg{transform:rotate(-12deg)}
+.word{display:flex;justify-content:center;align-items:flex-end;margin-top:26px;color:var(--red);font-size:clamp(60px,9vw,118px);font-weight:600;line-height:1}
+.word span{display:inline-block;transition:.35s;margin:0 .06em}
+.word span:hover{transform:translateY(-14px) rotate(0)!important}
+.tag{position:absolute;font-family:Amiri,serif;font-size:19px;padding:4px 10px;animation:fl 6s ease-in-out infinite}
+.tag.o{border:1px solid var(--red)}
+.tag.p{background:var(--pk)}
+.foot{position:absolute;left:55px;bottom:34px;text-align:left;color:var(--red);font-family:Amiri,serif;font-size:24px;line-height:1.3}
+/* WORK */
+#work{height:calc(100vh - 68px);min-height:700px;position:relative}
+.ttl{display:flex;justify-content:space-around;font-family:Amiri,serif;font-style:italic;font-weight:600;color:var(--red);font-size:23px;padding-top:12px}
+.ic{position:absolute;text-align:center;font-family:Amiri,serif;font-size:23px;color:var(--red);width:150px;cursor:pointer;transition:.3s;user-select:none}
+.ic:hover{transform:translateY(-8px) scale(1.06)}
+.ic svg{width:86px;display:block;margin:0 auto 8px}
+.ic .l{opacity:.5}
+.ic:hover .l{opacity:1}
+.ic img{width:80px;display:block;margin:0 auto 8px;filter:saturate(.9)}
+.ic img.g{filter:grayscale(1)}
+.win{position:fixed;inset:0;z-index:80;background:#3a1d1d66;display:none;align-items:center;justify-content:center;padding:20px}
+.win.on{display:flex}
+.box{background:var(--bg);border:2px solid var(--red);width:min(900px,100%);max-height:88vh;overflow:auto;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.bar{background:#c04e62;color:#fff;display:flex;justify-content:space-between;padding:4px 10px;font-weight:600}
+.bar button{background:#d4d0c8;border:2px outset #fff;width:22px;height:20px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;padding:28px}
+.card{background:#fff;border:1px solid var(--red);padding:10px;transition:.3s;font-family:Amiri,serif;font-size:22px;color:var(--red)}
+.card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 10px 22px #8c101033}
+.card div,.ph{aspect-ratio:4/3;background:linear-gradient(135deg,#e8c8c6,#f8f5ee);margin-bottom:8px}
+.view img{max-width:min(586px,100%);display:block;margin:0 auto}
+/* ABOUT */
+.mq{overflow:hidden;white-space:nowrap;color:var(--red);font-size:25px;padding:20px 0 0}
+.mq div{display:inline-block;animation:mq 22s linear infinite}
+.mq span{margin:0 20px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 70px;align-items:start}
+.ab h1{font-family:Amiri,serif;font-weight:400;font-size:clamp(50px,7vw,86px);line-height:1.1;margin-top:20px}
+.ab p{color:var(--red);font-size:23px;line-height:1.45;margin-top:50px}
+.pic{position:relative;height:420px}
+.pic img{position:absolute;left:25%;top:40px;width:157px;animation:fl 5s ease-in-out infinite}
+.pic .lc{position:absolute;bottom:30px;left:20px;color:var(--red);font-size:48px;letter-spacing:.35em;white-space:nowrap}
+.lc i{display:inline-block;font-style:normal;transition:.3s}
+.lc i:hover{transform:rotate(18deg) translateY(-8px)}
+.tools{display:flex;gap:26px;margin:60px 0 0 22%}
+.tools b{width:50px;height:48px;border-radius:9px;display:grid;place-items:center;font-size:24px;transition:.3s}
+.tools b:hover{transform:translateY(-8px) rotate(-6deg)}
+/* CONTACT */
+.np{width:min(788px,92%);margin:38px auto 0;border:3px outset #fff;background:#d4d0c8;outline:1px solid #888}
+.np .bar{background:#bf4e62;font-size:21px}
+.np .mn{padding:6px 12px;font-size:19px}
+.np .mn span{margin-right:18px}
+.np .in{background:#fff;margin:2px;border:2px inset #aaa;padding:36px 22px 70px;min-height:340px}
+.in small{color:var(--red);font-family:Amiri,serif;font-weight:600;font-size:21px;letter-spacing:.03em}
+.in h2{font-size:27px;margin-top:10px;font-weight:600}
+.in p{font-size:22px;max-width:600px;line-height:1.3}
+.btns{display:flex;gap:46px;margin-top:62px}
+.btns button{flex:1;height:109px;border-radius:12px;font-family:Amiri,serif;font-size:36px;cursor:pointer;transition:.3s;border:1px solid var(--red)}
+.btns button small{display:block;font-size:19px;font-weight:400}
+.y{background:#8c1010;color:#fff}
+.n{background:#fff;color:var(--dk)}
+.btns button:hover{transform:translateY(-5px);box-shadow:0 8px 18px #8c101044}
+.msg{margin-top:16px;color:var(--red);font-size:22px;min-height:30px}
+.cn{width:min(1320px,94%);margin:24px auto 40px;border:1px solid var(--red);border-radius:14px;padding:12px 14px;font-family:Amiri,serif;color:var(--red)}
+.cn>h3{font-weight:400;font-size:36px;color:var(--dk);margin-left:2px}
+.cn>small{display:block;font-family:Catamaran;color:var(--dk);letter-spacing:.05em;font-size:21px;margin:-4px 0 10px 4px;text-transform:uppercase}
+.row{border:1px solid var(--red);border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:12px 22px}
+.row a{display:block;transition:.3s}
+.row a:hover{transform:translateY(-5px)}
+.row h4{font-weight:400;font-size:33px;color:var(--dk);display:flex;align-items:center;gap:8px}
+.row h4 i{width:38px;height:38px;background:var(--red);border-radius:8px;color:#fff;display:grid;place-items:center;font:700 20px Catamaran}
+.row p{font-size:19px;color:var(--dk);margin:8px 0}
+.row b{display:block;font-size:20px;margin-bottom:8px;word-break:break-all}
+.row em{font:normal 18px Catamaran;color:var(--dk);letter-spacing:.05em}
+.pj{padding:40px 70px;text-align:center}
+.pj h1{font-family:Amiri,serif;color:var(--red);font-size:56px}
+.pj .ph{width:min(760px,100%);margin:24px auto}
+@media(max-width:800px){nav{grid-template-columns:repeat(4,auto);padding:0 12px;font-size:13px}
+.ab,.row{grid-template-columns:1fr;padding:20px}
+.btns{flex-direction:column;gap:14px}
+.ic{width:100px}}
+
+/* ===== PROJECT PAGES (Fashion & Editorial) ===== */
+.vp{--red:#8c1010;--ink:#0a0a0a;--cream:#f5f1e9;--serif:Amiri,Georgia,serif;font-family:var(--serif);background:var(--cream);color:var(--ink);min-height:calc(100vh - 68px)}
+.vp h1{font-weight:400;color:var(--red);line-height:1}
+.vp .pad{padding:0 3.5vw}
+.vp .arrow{position:fixed;bottom:34px;width:42px;height:42px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:22px Catamaran,sans-serif;background:var(--cream);transition:transform .3s;z-index:40}
+.vp .arrow:hover{transform:scale(1.12)}
+.vp .arrow.L{left:2.8%}
+.vp .arrow.R{right:2.8%}
+.vp .tb{background:#fcfbf8;border:1px solid var(--red);padding:24px 30px;font-size:21px;line-height:1.7}
+.vp .tb b{font-weight:600}
+.vp .red{color:var(--red)}
+.vp .cat{display:grid;grid-template-columns:1fr 1fr;gap:5.5vw;padding:0 6vw}
+.vp .fc{border:1px solid var(--red);border-radius:6px;height:min(38vw,400px);padding:22px 18px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;transition:background .4s,transform .4s;background:none;font-size:inherit;color:inherit;box-shadow:none;aspect-ratio:auto}
+.vp .fc:hover{background:#fff;transform:translateY(-6px)}
+.vp .fc small{font-size:30px}
+.vp .fc strong{font-weight:400;font-size:clamp(38px,4.3vw,62px);line-height:1.1;max-width:70%}
+.vp .fc em{position:absolute;right:22px;bottom:26px;width:42px;height:42px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:normal 22px Catamaran,sans-serif}
+.vp .cap{text-align:center;color:var(--red);font:500 17px Catamaran,sans-serif;letter-spacing:.06em;margin:22px 0 60px}
+.vp .strip{display:flex;gap:46px;overflow-x:auto;margin:0 0 20px;scrollbar-width:none;clip-path:ellipse(75% 50% at 50% 50%)}
+.vp .strip::-webkit-scrollbar{display:none}
+.vp .strip img{height:290px;flex:none;transition:transform .5s}
+.vp .strip img:hover{transform:scale(1.04)}
+#board{background:#000;padding:0}#board .proj img{display:block;width:100%}
+#board .projbar{background:#f5f1e9;height:90px;display:flex;justify-content:flex-end;align-items:center;padding:0 3.5vw;color:#8c1010;font-size:20px;letter-spacing:.04em;position:relative}
+@media(max-width:800px){.vp .cat{grid-template-columns:1fr}
+.vp .fc{height:300px}
+.vp .fc strong{font-size:36px}
+.vp .tb{font-size:17px}
+.vp .strip img{height:180px}
+.vp [style*="grid-template-columns:1.1fr 1fr"]{grid-template-columns:1fr!important}}
+
+@keyframes in{from{opacity:0}to{opacity:1}}
+.pg{animation:in .3s ease-out both}
+#home,#work{background:#aaa6a0}
+.lk{position:relative;width:min(100%,calc((100vh - 68px)*1.655));margin:auto}
+.lk img{width:100%;display:block}
+.lk a{position:absolute;left:24.2%;top:34.3%;width:53.6%;height:35.4%;border-radius:8px}
+.lk a:hover,.lk a:focus-visible{box-shadow:0 0 0 6px #fff6}
+.vp .big{font-size:clamp(46px,7.6vw,112px);color:#000;line-height:1.15;padding-top:36px}
+.vp .ds{font-size:clamp(18px,2.1vw,31px);line-height:1.65;max-width:1260px;margin-bottom:70px}
+.vp .cat .fc{border-radius:0;overflow:hidden}
+.th{position:absolute;right:15%;top:0;height:100%}
+.vp .fc strong,.vp .fc small{position:relative}
+.vp .fr{position:relative;width:100%;aspect-ratio:1440/956;container-type:inline-size}
+.fr>*{position:absolute}
+.fr h1{left:3.3cqw;top:3cqw;font-size:6.4cqw;line-height:6.2cqw}
+.fr h2{left:3.8cqw;top:17cqw;font:italic 400 3.25cqw/1.4 Amiri}
+.fr .cp{left:3.3cqw;top:38.5cqw;width:48.8cqw;padding:1.4cqw 1.8cqw;border:1px solid #8c1010;background:#fcfbf8;font-size:1.6cqw;line-height:2.43cqw}
+.cp span,.cp span b{color:#8c1010}
+.car{left:58.7cqw;top:20.4cqw;width:31.6cqw;height:39.5cqw;overflow:hidden;cursor:pointer;touch-action:pan-y}
+#post2 .car{left:55.1cqw;top:15.9cqw;width:39cqw;height:39cqw}
+.tr{display:flex;height:100%;transition:transform .8s cubic-bezier(.25,.8,.25,1)}
+.tr img{flex:0 0 100%;width:100%;height:100%;object-fit:contain}
+.info{left:63cqw;top:12cqw;width:34.3cqw}
+.ab_{bottom:2.7cqw;width:2.9cqw;height:2.9cqw;min-width:36px;min-height:36px;border:2px solid #000;border-radius:50%;display:grid;place-items:center}
+.ab_.L{left:4cqw}
+.ab_.R{right:2.2cqw}
+.bk{right:3.6cqw;bottom:3cqw;color:#8c1010;font-size:max(14px,1.4cqw)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:30px 0}
+.gr>div{background:#d9d9d9;min-height:220px;display:grid;place-items:center;font-size:30px}
+.gr.two{grid-template-columns:1fr 1fr}
+.gr.two>div{min-height:440px}
+.gr.one{grid-template-columns:minmax(0,900px);justify-content:center}
+.gr.one>div{aspect-ratio:16/9}
+#ayati .gr{gap:1px;background:#d32}#ayati .gr>div{background:#f3ecd9;color:#d32}
+.rt{text-align:right;padding-bottom:40px;color:#8c1010}
+.vp .strip{clip-path:polygon(0 0,10% 4%,25% 8%,50% 10%,75% 8%,90% 4%,100% 0,100% 100%,90% 96%,75% 92%,50% 90%,25% 92%,10% 96%,0 100%);cursor:grab;gap:24px}
+.vp .strip img{height:340px;pointer-events:none}
+@media(max-width:800px){.vp .fr{aspect-ratio:auto;container-type:normal;padding:20px;display:flex;flex-direction:column;gap:18px}
+.fr>*,.fr .car,#post2 .car{position:static;width:100%;height:auto}
+.fr h1{font-size:40px;line-height:1.15}
+.fr h2{font-size:24px}
+.fr .cp{font-size:16px;line-height:1.7;padding:16px}
+.car{aspect-ratio:4/5}#post2 .car{aspect-ratio:1}
+.ab_{align-self:flex-start}
+.ab_.R{align-self:flex-end}
+.gr,.gr.two{grid-template-columns:1fr}
+.vp .strip img{height:220px}}
+#infographic .cp{top:35.5cqw}
+@media(max-width:800px){#infographic .cp{top:0}
+.gr.one{grid-template-columns:minmax(0,1fr)}
+.gr.one>div{min-height:0}#work{overflow:hidden}#work .ic{width:96px;font-size:17px}#work .ic[style*='84%']{left:70%!important}#about{overflow:hidden}
+.ab{grid-template-columns:minmax(0,1fr)}
+.ab>div{min-width:0}
+.pic .lc{font-size:24px;left:0}
+.tools{margin-left:0}
+.th{right:8%;opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="fd" viewBox="0 0 86 86">
+<path d="M4 18a8 8 0 0 1 8-8h14l4 6h44a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="currentColor"/>
+<rect x="30" y="38" width="26" height="6" rx="3" fill="#f8f5ee"/>
+</symbol>
+</svg>
+<nav>
+<a href="#home">VEDIKA.OS</a>
+<a href="#work" data-n="work">WORK</a>
+<a href="#about" data-n="about">ABOUT</a>
+<a href="#contact" data-n="contact">CONTACT</a>
+<a class="r" href="#work">DEKSTOP</a>
+</nav>
+
+<section class="pg" id="home">
+<p class="t1">I turn ideas into things you can see, feel and remember</p>
+<p class="t2">COMMUNICATION DESIGNER<br>&amp; VISUAL STORYTELLER</p>
+<div class="paint">
+<i>
+</i>
+<img src="images/img01.jpg">
+<b>
+</b>
+</div>
+<a class="lock" href="#lock">
+<span>File Locked</span>
+<svg viewBox="0 0 46 40" fill="none" stroke="#8c1010" stroke-width="1.8">
+<rect x="2" y="12" width="42" height="26" rx="9"/>
+<path d="M13 12C13 0 33 0 33 12"/>
+<circle cx="23" cy="26" r="2"/>
+</svg>
+</a>
+<a class="word" href="#work" id="word">
+</a>
+<span class="tag p" style="right:7%;top:23%">Branding</span>
+<span class="tag o" style="left:20%;top:32%">Social Media</span>
+<span class="tag p" style="left:6.5%;top:61%">Posters</span>
+<span class="tag o" style="right:2%;top:75%">Story Boarding</span>
+<div class="foot">A Personal Archive of<br>Ideas. Images &amp; Stories</div>
+</section>
+
+<section class="pg" id="work">
+<div class="ttl">
+<span>my</span>
+<span>creative</span>
+<span>portfolio</span>
+</div>
+<a class="ic" style="left:18%;top:15%" data-img>
+<img src="images/img02.jpg" style="width:79px">
+<span>xyz.jpeg</span>
+</a>
+<a class="ic" style="left:70%;top:20%" href="#branding">
+<svg class="l">
+<use href="#fd"/>
+</svg>
+<span>Branding</span>
+</a>
+<a class="ic" style="left:46%;top:36%" href="#about">
+<img class="g" src="images/img01.jpg" style="width:108px">
+<span>about me. jpeg</span>
+</a>
+<a class="ic" style="left:5%;top:50%" href="#fashion">
+<svg class="l">
+<use href="#fd"/>
+</svg>
+<span>Fashion &amp; Editorial</span>
+</a>
+<a class="ic" style="left:36%;top:70%" href="#social">
+<svg>
+<use href="#fd"/>
+</svg>
+<span>Social &amp; Posters</span>
+</a>
+<a class="ic" style="left:84%;top:66%" href="#stories">
+<svg>
+<use href="#fd"/>
+</svg>
+<span>Stories in Motion</span>
+</a>
+</section>
+
+<section class="pg" id="about">
+<div class="mq">
+<div id="mq">
+</div>
+</div>
+<div class="ab">
+<div class="pic">
+<img src="images/img03.jpg">
+<div class="lc" id="lc">
+</div>
+</div>
+<div>
+<h1>HIEEE,<br>I’M VEDIKA.</h1>
+<p>A communication design student with a curious mind and a soft spot for all things creative. I love experimenting with visuals, playing with ideas and turning little inspirations into something of my own. Always exploring, always creating, and probably collecting more ideas than I can keep up with!</p>
+<div class="tools">
+<b style="background:#333;color:#f24e1e">◆</b>
+<b style="width:0">
+</b>
+<b style="background:#31506e;color:#4fa3ee;font-weight:700">Ps</b>
+<b style="background:#fff;font-weight:700">VN</b>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pg" id="contact">
+<div class="np">
+<div class="bar">
+<span>Untitled - Notepad</span>
+<span>▁ ▢ ✕</span>
+</div>
+<div class="mn">
+<span>File</span>
+<span>Edit</span>
+<span>Search</span>
+<span>Help</span>
+</div>
+<div class="in">
+<small>A LITTLE QUESTION FOR YOU...</small>
+<h2>Want to make something together?</h2>
+<p>Have an idea, a project or just want to say hello? My inbox is open!</p>
+<div class="btns">
+<button class="y" id="yes">YES!<small>Let's do it</small>
+</button>
+<button class="n" id="no">Not yet<small>Maybe later</small>
+</button>
+</div>
+<div class="msg" id="msg">
+</div>
+</div>
+</div>
+<div class="cn" id="cn">
+<h3>Let's connect!</h3>
+<small>Choose your way to say hello</small>
+<div class="row">
+<a href="https://wa.me/918767346824" target="_blank">
+<h4>
+<i>✆</i>Quick chat?</h4>
+<p>For quick conversations, ideas and collaboration.</p>
+<b>8767346824</b>
+<em>LET'S CHAT →</em>
+</a>
+<a href="https://instagram.com/vedikaaa.n" target="_blank">
+<h4>
+<i>◎</i>See what I'm up to.</h4>
+<p>A little more of my creative world, beyond the portfolio.</p>
+<b>vedikaaa.n</b>
+<em>FIND ME →</em>
+</a>
+<a href="https://www.linkedin.com/in/vedika-narkar2403" target="_blank">
+<h4>
+<i>in</i>Let's get professional.</h4>
+<p>For opportunities, networking and conversations.</p>
+<b>www.linkedin.com/in/vedika-narkar2403</b>
+<em>CONNECT →</em>
+</a>
+</div>
+</div>
+</section>
+
+<section class="pg" id="project">
+<div class="pj">
+<h1 id="pt">
+</h1>
+<div class="ph">
+</div>
+<div class="ph">
+</div>
+<p>
+<a href="#work" style="color:var(--red)">← back to desktop</a>
+</p>
+</div>
+</section>
+
+<section class="pg vp" id="fashion">
+<a class="arrow L" href="#work">←</a>
+<div class="pad">
+<h1 style="color:var(--ink);font-size:clamp(64px,9.5vw,140px);padding-top:40px">Fashion<br>&amp; Editorial<span style="font-size:.6em">.</span>
+</h1>
+<p style="font-size:26px;line-height:1.9;margin:22px 0 36px">An exploration of fashion through image-making, editorial design and visual identity.<br>These projects look at how a concept can become a complete visual story.</p>
+</div>
+<div class="cat">
+<a class="fc" href="#bricks">
+<img class="th" src="images/img04.jpg" alt="">
+<small>01</small>
+<strong>Magazine Redesign</strong>
+<em>→</em>
+</a>
+<a class="fc" href="#anatomy">
+<img class="th" src="images/img05.jpg" alt="">
+<small>02</small>
+<strong>Anatomy of Power</strong>
+<em>→</em>
+</a>
+</div>
+<div class="cat" style="margin-top:0">
+<div class="cap">PROJECT 01 · EDITORIAL DESIGN</div>
+<div class="cap">PROJECT 02 · FASHION &amp; BRANDING</div>
+</div>
+</section>
+<section class="pg vp" id="bricks">
+<div class="pad" style="position:relative">
+<h1 style="font-size:clamp(46px,6.4vw,92px);padding-top:30px;max-width:72%">Bricks (Voices) Magzine Redesign</h1>
+<p style="font-style:italic;font-size:clamp(28px,3.4vw,48px);margin:18px 0 40px">Visibility Without Ornament</p>
+<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start;margin-bottom:110px">
+<div class="tb">
+<b>Concept:</b> An eight-page fashion editorial created for BRICK Magazine, featuring Katie Piper. The project explores beauty, individuality and self-acceptance through fashion and visual storytelling.<br>The idea challenges conventional beauty standards and questions the pressure to look perfect. Through Katie Piper's story, the magazine celebrates resilience, individuality and the confidence to be seen as you are.<br>
+<b>Project Summary</b>
+<br>I created an eight-page editorial magazine using minimalist layouts, neutral tones, clean typography and fashion-led imagery. The pages move between fashion and personal expression, showing how clothing can become a way of communicating identity rather than following expectations.<br>
+<b class="red">The idea behind it:</b> <i class="red">What remains unseen is what holds the greatest power.</i>
+</div>
+<div style="background:var(--red);border-radius:18px;padding:3.5%">
+<img src="images/img06.jpg" style="width:100%;display:block;border-radius:10px">
+</div>
+</div>
+</div>
+<a class="arrow L" href="#fashion">←</a>
+<a class="arrow R" href="#spread">→</a>
+</section>
+<section class="pg vp" id="spread">
+<div style="padding:80px 5.5vw 130px">
+<div style="background:var(--red);border-radius:18px;padding:1.7%">
+<img src="images/img07.jpg" style="width:100%;display:block;border-radius:8px">
+</div>
+</div>
+<a class="arrow L" href="#bricks">←</a>
+<a class="red" href="#fashion" style="position:fixed;right:2.8%;bottom:40px;font-size:20px;letter-spacing:.04em">← BACK TO FASHION &amp; EDITORIAL</a>
+</section>
+<section class="pg vp" id="anatomy">
+<div class="pad">
+<h1 style="font-size:clamp(46px,6.4vw,92px);padding-top:30px">Schiaparelli Campaign</h1>
+<p style="font-style:italic;font-size:clamp(28px,3vw,44px);margin:20px 0 70px 1.5vw">Anamoty Of Power</p>
+<div class="tb" style="max-width:750px;font-size:20px;margin-bottom:130px">
+<b>Concept:</b> An event concept inspired by Schiaparelli, exploring the connection between human anatomy, couture and the invisible craftsmanship behind luxury fashion.<br>
+<b>Project summary:</b> A conceptual fashion campaign inspired by Schiaparelli, exploring the relationship between human anatomy, couture and hidden craftsmanship.<br>Through creative direction, visual storytelling and sculptural anatomical elements, I developed a campaign that brings attention to the unseen details and people behind luxury fashion.<br>
+<b class="red">The idea behind it:</b> <i class="red">What remains unseen is what holds the greatest power.</i>
+</div>
+</div>
+<a class="arrow L" href="#fashion">←</a>
+<a class="arrow R" href="#explore">→</a>
+</section>
+<section class="pg vp" id="explore">
+<div class="pad">
+<h1 style="font-size:clamp(46px,6.4vw,92px);padding-top:30px">Schiaparelli</h1>
+<p class="red" style="font-size:clamp(28px,3vw,44px);margin:20px 0 40px 1.5vw">ANATOMY OF POWER</p>
+</div>
+<p class="red" style="text-align:center;font-size:18px;margin-bottom:6px">scroll the explorations</p>
+<div class="strip">
+<img src="images/img08.jpg">
+<img src="images/img09.jpg">
+<img src="images/img10.jpg">
+<img src="images/img11.jpg">
+</div>
+<p style="font-size:clamp(20px,2.3vw,31px);line-height:1.65;padding:20px 6vw 120px">Concept: A visual exploration of the body as a symbol of power. Drawing on Schiaparelli's surrealist language, the project investigates how anatomy, exaggeration and unexpected forms can challenge conventional ideas of beauty and identity.</p>
+<a class="arrow L" href="#anatomy">←</a>
+<a class="arrow R" href="#board">→</a>
+</section>
+<section class="pg vp" id="board">
+<div class="proj">
+<img src="images/img12.jpg" alt="Anatomy of Power — art direction, styling boards, looks">
+</div>
+<div class="projbar">
+<a class="arrow L" href="#explore" style="position:absolute;bottom:24px">←</a>
+<a href="#fashion">← BACK TO FASHION &amp; EDITORIAL</a>
+</div>
+</section>
+
+<section class="pg vp" id="social">
+<div class="pad">
+<h1 class="big">Social &amp; Posters</h1>
+<p class="ds">A collection of visual communication projects that turn ideas, information and messages into engaging designs. Exploring typography, composition and data visualisation to communicate with clarity and creativity.</p>
+</div>
+<div class="cat">
+<div>
+<a class="fc" href="#post1">
+<small>03</small>
+<strong>Posts</strong>
+<em>→</em>
+</a>
+<p class="cap">PROJECT 01 · SOCIAL MEDIA</p>
+</div>
+<div>
+<a class="fc" href="#infographic">
+<small>04</small>
+<strong>Infographics</strong>
+<em>→</em>
+</a>
+<p class="cap">PROJECT 03 · POSTER DESIGN</p>
+</div>
+</div>
+</section>
+<section class="pg vp" id="post1">
+<div class="fr">
+<h1>Instagram Carousel<br>Posts 1</h1>
+<h2>Curiosity Begins with Questions</h2>
+<div class="cp">
+<b>Concept:</b> Using typography to make curiosity visible.<br>
+<b>Project summary:</b> An exploration of how typography can go beyond presenting words and become a tool for questioning and expression. Through playful letter arrangements, contrasting typefaces and experimental compositions, the carousel encourages viewers to look at language differently.<br>
+<span>
+<b>The idea behind it:</b> <i>Curiosity begins when we question what we see.</i>
+</span>
+</div>
+<div class="car" tabindex="0">
+<div class="tr">
+<img src="images/img13.png" alt="Carousel slide 1">
+<img src="images/img14.png" alt="Carousel slide 2">
+<img src="images/img15.png" alt="Carousel slide 3">
+</div>
+</div>
+<a class="ab_ L" href="#social" aria-label="Previous">←</a>
+<a class="ab_ R" href="#post2" aria-label="Next">→</a>
+</div>
+</section>
+<section class="pg vp" id="post2">
+<div class="fr">
+<h1>Instagram Carousel<br>Posts 2</h1>
+<h2>The Power of Contrast</h2>
+<div class="cp">
+<b>Concept:</b> Showing how contrast influences visual attention.<br>
+<b>Project summary:</b> This carousel explores the role of contrast in typography through differences in size, weight, scale and placement. It demonstrates how visual hierarchy guides the viewer's eye and makes certain elements stand out, even before the message is read.<br>
+<span>
+<b>Core thought:</b> <i>Sometimes, what catches your eye matters as much as what it says.</i>
+</span>
+</div>
+<div class="car" tabindex="0">
+<div class="tr">
+<img src="images/img16.png" alt="Carousel slide 1">
+<img src="images/img17.png" alt="Carousel slide 2">
+<img src="images/img18.png" alt="Carousel slide 3">
+</div>
+</div>
+<a class="ab_ L" href="#post1" aria-label="Previous">←</a>
+<a class="bk" href="#social">← BACK TO POSTS AND POSTER</a>
+</div>
+</section>
+<section class="pg vp" id="infographic">
+<div class="fr">
+<h1>Women's Rights in India 1829–<br>2026</h1>
+<h2>Infographic</h2>
+<div class="cp">
+<b>Concept:</b> Visualising nearly two centuries of change, progress and struggle through a continuous timeline.<br>
+<b>Project summary:</b> An information design project documenting the evolution of women's rights in India from 1829 to 2026. Using a winding timeline, colour-coded categories and visual symbols, the infographic presents important milestones, reforms and movements while highlighting the barriers and unresolved issues that remain.<br>
+<span>
+<b>Core thought:</b> <i>Progress is not a straight line. It is a journey of change, resistance and unfinished battles.</i>
+</span>
+</div>
+<img class="info" src="images/img19.png" alt="Women’s Rights in India infographic">
+<a class="ab_ L" href="#social" aria-label="Previous">←</a>
+<a class="bk" href="#social">← BACK TO POSTS AND POSTER</a>
+</div>
+</section>
+<section class="pg vp" id="branding">
+<div class="pad">
+<h1 class="big">More than a logo</h1>
+<p class="ds">Brand identity is the way an idea becomes recognisable. These projects explore how symbols, typography, colour and visual systems can express a brand’s purpose and personality.</p>
+</div>
+<div class="cat">
+<div>
+<a class="fc" href="#identity">
+<small>05</small>
+<strong>Vedika<br>Personal Identity</strong>
+<em>→</em>
+</a>
+<p class="cap">PROJECT 01 · PERSONAL IDENTITY</p>
+</div>
+<div>
+<a class="fc" href="#ayati">
+<small>06</small>
+<strong>Ayati (Brand)</strong>
+<em>→</em>
+</a>
+<p class="cap">PROJECT 02 · SUSTAINABLE STATIONERY</p>
+</div>
+</div>
+</section>
+<section class="pg vp" id="stories">
+<div class="pad">
+<h1 class="big">Stories in stills and motion.</h1>
+<p class="ds">A collection of visual narratives built through observation, composition, atmosphere and the relationship between images.</p>
+</div>
+<div class="cat">
+<div>
+<a class="fc" href="#narrative">
+<small>07</small>
+<strong>Vedika<br>A Visual Narrative</strong>
+<em>→</em>
+</a>
+<p class="cap">PROJECT 01 · PHOTOGRAPHY</p>
+</div>
+<div>
+<a class="fc" href="#offering">
+<small>08</small>
+<strong>The Offering</strong>
+<em>→</em>
+</a>
+<p class="cap">PROJECT 02 · FILM</p>
+</div>
+</div>
+</section>
+<section class="pg vp" id="identity">
+<div class="pad">
+<h1 class="big">Vedikas Logo</h1>
+<div class="gr two">
+<div>
+</div>
+<div>Research</div>
+</div>
+<p class="rt">
+<a href="#branding">← BACK TO BRANDING</a>
+</p>
+</div>
+</section>
+<section class="pg vp" id="ayati">
+<div class="pad">
+<h1 class="big">Ayati (Brand)</h1>
+<div class="gr ">
+<div>STICKER</div>
+<div>LOGO</div>
+<div>ICON</div>
+<div>COLOR</div>
+<div>MOCKUP</div>
+<div>PATTERN</div>
+<div>FONTS</div>
+<div>MOCKUP</div>
+<div>MOCKUP</div>
+</div>
+<p class="rt">
+<a href="#branding">← BACK TO BRANDING</a>
+</p>
+</div>
+</section>
+<section class="pg vp" id="narrative">
+<div class="pad">
+<h1 class="big">A Visual Narrative</h1>
+<div class="gr ">
+<div>
+</div>
+<div>
+</div>
+<div>
+</div>
+<div>
+</div>
+<div>
+</div>
+<div>
+</div>
+</div>
+<p class="rt">
+<a href="#stories">← BACK TO PHOTOGRAPHY &amp; FILM</a>
+</p>
+</div>
+</section>
+<section class="pg vp" id="offering">
+<div class="pad">
+<h1 class="big">The Offering<br>(Short Film)</h1>
+<div class="gr one">
+<div>
+</div>
+</div>
+<p class="rt">
+<a href="#stories">← BACK TO PHOTOGRAPHY &amp; FILM</a>
+</p>
+</div>
+</section>
+<section class="pg" id="lock">
+<div class="lk">
+<img src="images/img20.jpg" alt="Vedika">
+<a href="#work" aria-label="Scan to open">
+</a>
+</div>
+</section>
+<div class="win" id="fw">
+<div class="box">
+<div class="bar">
+<span id="fn">
+</span>
+<button id="fx">✕</button>
+</div>
+<div class="grid" id="fg">
+</div>
+</div>
+</div>
+<div class="win" id="iw">
+<div class="box view">
+<div class="bar">
+<span>xyz.jpeg</span>
+<button id="ix">✕</button>
+</div>
+<div style="padding:20px">
+<img src="images/img02.jpg">
+</div>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),pgs=document.querySelectorAll('.pg');
+function route(){const h=location.hash.slice(1)||'home',[p,x]=h.split('/');
+pgs.forEach(s=>s.classList.toggle('on',s.id===(['home','lock','social','post1','post2','infographic','branding','stories','identity','ayati','narrative','offering','work','about','contact','fashion','bricks','spread','anatomy','explore','board'].includes(p)?p:'project')));
+document.querySelectorAll('nav a[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===p));
+if(p==='project')$('#pt').textContent=decodeURIComponent(x||'Project');
+document.querySelectorAll('.win').forEach(w=>w.classList.remove('on'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+'PORTFOLIO'.split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.transform=`translateY(${[-8,10,6,-12,18,22,-6,12,0][i]}px) rotate(${[-6,0,4,-4,0,6,-3,8,0][i]}deg)`;if('PRFLI'.includes(c))s.style.fontSize='1.15em';$('#word').append(s)});
+'LITTLE CHAOTIC'.split('').forEach((c,i)=>{const s=document.createElement('i');s.textContent=c===' '?'\u00a0':c;s.style.transform=`rotate(${(i%3-1)*9}deg) translateY(${(i%4)*3}px)`;$('#lc').append(s)});
+const m=['Ideas In Motion','Designing with intent','Always Observing','Never Static'];$('#mq').innerHTML=[...m,...m,...m,...m].map(t=>`<span>★</span>
+<span>${t}</span>`).join('');
+const cats={'Brand Worlds':3,'Fashion & Editorial':4,'Social & Posters':6,'Photography & Film':5};
+document.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{const n=e.dataset.f.replace('&amp;','&');$('#fn').textContent=n;
+$('#fg').innerHTML=Array.from({length:cats[n]},(_,i)=>`<a class="card" href="#project/${encodeURIComponent(n+' '+(i+1))}">
+<div>
+</div>Project ${i+1}</a>`).join('');$('#fw').classList.add('on')});
+$('#fx').onclick=()=>$('#fw').classList.remove('on');$('#ix').onclick=()=>$('#iw').classList.remove('on');
+document.querySelector('[data-img]').onclick=()=>$('#iw').classList.add('on');
+document.querySelectorAll('.win').forEach(w=>w.onclick=e=>{if(e.target===w)w.classList.remove('on')});
+$('#yes').onclick=()=>{$('#msg').textContent='Yay! Pick your favourite way below ↓';$('#cn').scrollIntoView({behavior:'smooth'})};
+$('#no').onclick=()=>$('#msg').textContent='No worries — the inbox stays open whenever you are ✿';
+document.querySelectorAll('.strip').forEach(s=>s.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){s.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false}));
+
+document.querySelectorAll('.car').forEach(c=>{const s=c.closest('section'),t=c.firstChild,L=s.querySelector('.ab_.L'),R=s.querySelector('.ab_.R');let i=0,x=null,moved=false;
+const go=n=>{i=Math.max(0,Math.min(2,n));t.style.transform=`translateX(${-100*i}%)`};
+if(R)R.onclick=e=>{if(i<2){e.preventDefault();go(i+1)}};
+L.onclick=e=>{if(i>0){e.preventDefault();go(i-1)}};
+c.onpointerdown=e=>x=e.clientX;c.onpointerup=e=>{const d=e.clientX-x;moved=Math.abs(d)>40;if(moved)go(i+(d<0?1:-1))};
+c.onclick=()=>{if(!moved)go((i+1)%3)};c.onkeydown=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)};
+if(!R){const n=document.createElement('a');n.className='ab_ R';n.href='#'+s.id;n.textContent='→';n.setAttribute('aria-label','Next slide');n.onclick=e=>{e.preventDefault();go(i+1)};s.firstChild.append(n)}});
+document.querySelectorAll('.strip').forEach(s=>{const o=[...s.children];o.forEach(e=>s.append(e.cloneNode()));let x=null;
+s.addEventListener('scroll',()=>{const w=s.children[o.length].offsetLeft-s.children[0].offsetLeft;if(s.scrollLeft>=w)s.scrollLeft-=w});
+s.onpointerdown=e=>{if(e.pointerType==='mouse'){x=e.clientX;s.setPointerCapture(e.pointerId)}};
+s.onpointermove=e=>{if(x!==null){let n=s.scrollLeft-(e.clientX-x);if(n<0)n+=s.children[o.length].offsetLeft-s.children[0].offsetLeft;s.scrollLeft=n;x=e.clientX}};s.onpointerup=s.onpointercancel=()=>x=null});
+</script>
+</body>
+</html>
